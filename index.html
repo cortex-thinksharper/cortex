@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORTEX — Brain Performance Drink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0d0d0d; --paper: #f5f2ea; --accent: #7c5cfc; --accent-light: #ede9ff;
+    --muted: #6b6659; --border: rgba(13,13,13,0.12); --green: #2d6a4f;
+    --green-light: #d8f3dc; --amber: #b5460a; --amber-light: #fdebd0;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; background: rgba(245,242,234,0.88); backdrop-filter: blur(14px); border-bottom: 0.5px solid var(--border); }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 22px; letter-spacing: -0.5px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { background: var(--ink) !important; color: var(--paper) !important; padding: 8px 18px !important; border-radius: 100px !important; font-size: 13px !important; font-weight: 500 !important; }
+  .nav-mfr { background: var(--accent) !important; color: #fff !important; padding: 8px 18px !important; border-radius: 100px !important; font-size: 13px !important; font-weight: 500 !important; }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3rem 5rem 5rem; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+  .hero-headline { font-family: 'DM Serif Display', serif; font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -2px; color: var(--ink); margin-bottom: 1.5rem; }
+  .hero-headline em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 17px; color: var(--muted); line-height: 1.7; max-width: 440px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--ink); color: var(--paper); padding: 13px 28px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: transform 0.2s, opacity 0.2s; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-1px); opacity: 0.85; }
+  .btn-accent { background: var(--accent); color: #fff; padding: 13px 28px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: transform 0.2s, opacity 0.2s; display: inline-block; }
+  .btn-accent:hover { transform: translateY(-1px); opacity: 0.88; }
+  .btn-ghost { font-size: 14px; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-ghost::after { content: '→'; transition: transform 0.2s; }
+  .btn-ghost:hover::after { transform: translateX(3px); }
+  .hero-right { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(135deg, #ede9ff 0%, #d8f3dc 100%); }
+  .can-container { position: relative; z-index: 2; animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(1deg); } }
+  .can-svg { width: 260px; filter: drop-shadow(0 40px 60px rgba(124,92,252,0.25)); }
+  .hero-bg-text { position: absolute; font-family: 'DM Serif Display', serif; font-size: 180px; color: rgba(124,92,252,0.06); white-space: nowrap; user-select: none; bottom: 20px; left: -20px; letter-spacing: -4px; }
+  .hero-stats { position: absolute; bottom: 3rem; left: 3rem; display: flex; gap: 2rem; }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--ink); letter-spacing: -1px; }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .ticker { background: var(--ink); padding: 12px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-block; animation: ticker 25s linear infinite; }
+  .ticker-inner span { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0 2.5rem; color: var(--paper); opacity: 0.7; }
+  .ticker-inner span.accent { color: #9d80ff; opacity: 1; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: block; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -1.5px; line-height: 1.1; }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4rem; }
+  .section-note { font-size: 14px; color: var(--muted); max-width: 260px; text-align: right; line-height: 1.6; font-weight: 300; }
+
+  .ingredients { padding: 7rem 5rem; max-width: 1300px; margin: 0 auto; }
+  .ing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); border: 0.5px solid var(--border); overflow: hidden; border-radius: 16px; }
+  .ing-card { background: var(--paper); padding: 2.5rem; transition: background 0.25s; }
+  .ing-card:hover { background: #fff; }
+  .ing-number { font-family: 'DM Serif Display', serif; font-size: 13px; color: var(--muted); margin-bottom: 1.25rem; opacity: 0.6; }
+  .ing-name { font-family: 'DM Serif Display', serif; font-size: 22px; letter-spacing: -0.5px; color: var(--ink); margin-bottom: 4px; }
+  .ing-dose { font-size: 12px; font-weight: 500; color: var(--accent); margin-bottom: 1rem; letter-spacing: 0.04em; }
+  .ing-desc { font-size: 13px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+  .ing-badge { display: inline-block; margin-top: 1rem; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+  .badge-purple { background: var(--accent-light); color: var(--accent); }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+
+  .skus { background: var(--ink); padding: 7rem 5rem; }
+  .skus .section-eyebrow { color: #9d80ff; }
+  .sku-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 4rem; }
+  .sku-card { border: 0.5px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 2rem; transition: border-color 0.25s, background 0.25s; }
+  .sku-card:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+  .sku-swatch { width: 48px; height: 48px; border-radius: 50%; margin-bottom: 1.5rem; transition: transform 0.3s; }
+  .sku-card:hover .sku-swatch { transform: scale(1.1); }
+  .sku-name { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--paper); letter-spacing: -0.5px; margin-bottom: 4px; }
+  .sku-flavor { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 1rem; font-style: italic; }
+  .sku-use { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.6; font-weight: 300; }
+
+  .how { padding: 7rem 5rem; max-width: 1300px; margin: 0 auto; }
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-top: 4rem; }
+  .how-step { display: flex; gap: 1.5rem; padding: 2rem 0; border-bottom: 0.5px solid var(--border); transition: padding-left 0.25s; }
+  .how-step:first-child { padding-top: 0; }
+  .how-step:hover { padding-left: 8px; }
+  .how-num { font-family: 'DM Serif Display', serif; font-size: 13px; color: var(--muted); opacity: 0.5; min-width: 24px; padding-top: 4px; }
+  .how-step-title { font-family: 'DM Serif Display', serif; font-size: 20px; letter-spacing: -0.5px; margin-bottom: 6px; color: var(--ink); }
+  .how-step-desc { font-size: 14px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+  .how-visual { background: linear-gradient(160deg, var(--accent-light), var(--green-light)); border-radius: 24px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .how-vis-number { font-family: 'DM Serif Display', serif; font-size: 96px; color: var(--accent); opacity: 0.15; line-height: 1; display: block; }
+  .how-vis-label { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--ink); letter-spacing: -1px; position: absolute; bottom: 3rem; left: 2.5rem; right: 2.5rem; text-align: left; line-height: 1.2; }
+
+  .compare { background: #f0ede3; padding: 7rem 5rem; }
+  .compare-inner { max-width: 900px; margin: 0 auto; }
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 3rem; font-size: 14px; }
+  .compare-table th { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 1.5rem 1.25rem; text-align: center; border-bottom: 1px solid var(--border); }
+  .compare-table th.col-feature { text-align: left; }
+  .compare-table th.col-cortex { color: var(--accent); }
+  .compare-table td { padding: 1.1rem 1.5rem; border-bottom: 0.5px solid var(--border); text-align: center; color: var(--muted); }
+  .compare-table td.col-feature { text-align: left; color: var(--ink); }
+  .compare-table td.col-cortex { background: rgba(124,92,252,0.04); font-weight: 500; }
+  .check { color: var(--green); font-size: 16px; }
+  .cross { color: #c0392b; font-size: 16px; opacity: 0.5; }
+  .partial { color: var(--amber); font-size: 14px; }
+
+  /* MANUFACTURER */
+  .manufacturer { background: var(--ink); padding: 7rem 5rem; position: relative; overflow: hidden; }
+  .manufacturer::before { content: 'MFR'; position: absolute; right: -40px; top: 50%; transform: translateY(-50%); font-family: 'DM Serif Display', serif; font-size: 220px; color: rgba(255,255,255,0.03); letter-spacing: -8px; pointer-events: none; }
+  .mfr-inner { max-width: 1200px; margin: 0 auto; }
+  .manufacturer .section-eyebrow { color: #9d80ff; }
+  .manufacturer .section-title { color: var(--paper); margin-bottom: 1rem; }
+  .mfr-sub { font-size: 16px; color: rgba(255,255,255,0.45); font-weight: 300; max-width: 560px; line-height: 1.7; margin-bottom: 4rem; }
+  .mfr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .spec-row { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0; border-bottom: 0.5px solid rgba(255,255,255,0.08); gap: 1rem; }
+  .spec-row:first-child { border-top: 0.5px solid rgba(255,255,255,0.08); }
+  .spec-label { font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.04em; white-space: nowrap; }
+  .spec-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85); text-align: right; }
+  .spec-value.hi { color: #9d80ff; }
+  .mfr-contact { background: rgba(255,255,255,0.04); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 2.5rem; }
+  .mfr-contact-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--paper); letter-spacing: -0.5px; margin-bottom: 0.5rem; }
+  .mfr-contact-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 1.75rem; line-height: 1.6; }
+  .mfr-form { display: flex; flex-direction: column; gap: 10px; }
+  .mfr-input { background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--paper); outline: none; transition: border-color 0.2s; width: 100%; }
+  .mfr-input::placeholder { color: rgba(255,255,255,0.25); }
+  .mfr-input:focus { border-color: rgba(124,92,252,0.6); }
+  .mfr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mfr-textarea { background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--paper); outline: none; transition: border-color 0.2s; width: 100%; resize: vertical; min-height: 100px; }
+  .mfr-textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .mfr-textarea:focus { border-color: rgba(124,92,252,0.6); }
+  .mfr-submit { background: var(--accent); color: #fff; border: none; padding: 13px 24px; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.2s, transform 0.2s; width: 100%; margin-top: 4px; }
+  .mfr-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+  .mfr-note { font-size: 11px; color: rgba(255,255,255,0.25); text-align: center; margin-top: 6px; }
+  .mfr-success { display: none; margin-top: 1rem; background: rgba(45,106,79,0.15); border: 0.5px solid #2d6a4f; border-radius: 10px; padding: 14px 18px; font-size: 14px; color: #9FE1CB; text-align: center; }
+
+  /* CTA */
+  .cta-section { padding: 9rem 5rem; text-align: center; position: relative; overflow: hidden; }
+  .cta-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(124,92,252,0.08) 0%, transparent 70%); pointer-events: none; }
+  .cta-headline { font-family: 'DM Serif Display', serif; font-size: clamp(40px, 6vw, 72px); letter-spacing: -2px; line-height: 1.05; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+  .cta-sub { font-size: 17px; color: var(--muted); margin-bottom: 3rem; font-weight: 300; position: relative; z-index: 1; }
+  .cta-form { display: flex; align-items: center; gap: 8px; max-width: 420px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-input { flex: 1; padding: 14px 20px; border: 1px solid var(--border); border-radius: 100px; background: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink); outline: none; transition: border-color 0.2s; }
+  .cta-input::placeholder { color: var(--muted); }
+  .cta-input:focus { border-color: var(--accent); }
+  .cta-submit { background: var(--ink); color: var(--paper); border: none; padding: 14px 24px; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
+  .cta-submit:hover { opacity: 0.8; transform: translateY(-1px); }
+  .cta-fine { font-size: 11px; color: var(--muted); margin-top: 1rem; position: relative; z-index: 1; opacity: 0.7; }
+  .wl-success { display: none; background: var(--green-light); border: 1px solid #a7d7b8; border-radius: 12px; padding: 14px 20px; font-size: 14px; color: var(--green); font-weight: 500; max-width: 420px; margin: 0 auto 1rem; position: relative; z-index: 1; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.45); padding: 3rem 5rem; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--paper); opacity: 0.7; }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,0.35); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+  .footer-copy { font-size: 12px; opacity: 0.4; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); animation: fadeIn 0.7s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .fade-in:nth-child(3) { animation-delay: 0.35s; }
+  .fade-in:nth-child(4) { animation-delay: 0.5s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 3rem 1.5rem 2rem; }
+    .hero-right { min-height: 340px; }
+    .hero-stats { bottom: 1.5rem; left: 1.5rem; gap: 1.25rem; }
+    .ingredients, .how, .compare, .cta-section { padding: 4rem 1.5rem; }
+    .skus, .manufacturer { padding: 4rem 1.5rem; }
+    .ing-grid { grid-template-columns: 1fr; }
+    .sku-grid { grid-template-columns: 1fr 1fr; }
+    .how-grid, .mfr-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .mfr-row { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .section-note { text-align: left; max-width: 100%; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 1.5rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .cta-form { flex-direction: column; }
+    .cta-input, .cta-submit { width: 100%; border-radius: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Cortex</a>
+  <ul class="nav-links">
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#flavors">Flavors</a></li>
+    <li><a href="#why">Why Cortex</a></li>
+    <li><a href="#manufacturers" class="nav-mfr">For manufacturers</a></li>
+    <li><a href="#waitlist" class="nav-cta">Join waitlist</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-in">Brain performance drink</div>
+    <h1 class="hero-headline fade-in">Think<br>sharper,<br><em>not harder.</em></h1>
+    <p class="hero-sub fade-in">A clean cognitive drink engineered for students. Real nootropic ingredients. No crash. No proprietary blends. Just focus when you need it most.</p>
+    <div class="hero-actions fade-in">
+      <a href="#waitlist" class="btn-primary">Join the waitlist</a>
+      <a href="#manufacturers" class="btn-accent">For manufacturers</a>
+      <a href="#ingredients" class="btn-ghost">See the formula</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">active ingredients</span></div>
+      <div class="stat"><span class="stat-num">100mg</span><span class="stat-label">clean caffeine</span></div>
+      <div class="stat"><span class="stat-num">0g</span><span class="stat-label">added sugar</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-text">CORTEX</div>
+    <div class="can-container">
+      <svg class="can-svg" viewBox="0 0 200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="canBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2a1a6e"/><stop offset="35%" stop-color="#5835c4"/>
+            <stop offset="65%" stop-color="#7c5cfc"/><stop offset="100%" stop-color="#3d2a8a"/>
+          </linearGradient>
+          <linearGradient id="canTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8bfee"/><stop offset="100%" stop-color="#9480dc"/>
+          </linearGradient>
+          <linearGradient id="canBot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9480dc"/><stop offset="100%" stop-color="#6a52be"/>
+          </linearGradient>
+          <clipPath id="cc"><rect x="20" y="40" width="160" height="280" rx="18"/></clipPath>
+          <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="white" stop-opacity="0"/>
+            <stop offset="40%" stop-color="white" stop-opacity="0.12"/>
+            <stop offset="60%" stop-color="white" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="white" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="20" y="40" width="160" height="280" rx="18" fill="url(#canBody)"/>
+        <rect x="20" y="40" width="160" height="280" rx="18" fill="url(#sh)"/>
+        <ellipse cx="100" cy="40" rx="80" ry="16" fill="url(#canTop)"/>
+        <ellipse cx="100" cy="320" rx="80" ry="14" fill="url(#canBot)"/>
+        <ellipse cx="100" cy="30" rx="30" ry="7" fill="#b8aee8" opacity="0.8"/>
+        <rect x="94" y="18" width="12" height="18" rx="4" fill="#c8bfee"/>
+        <ellipse cx="100" cy="17" rx="8" ry="5" fill="#d8d0f4" stroke="#a090cc" stroke-width="1"/>
+        <g clip-path="url(#cc)">
+          <rect x="20" y="70" width="160" height="3" fill="#2d6a4f" opacity="0.6"/>
+          <text x="100" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="700" fill="white" letter-spacing="-1" opacity="0.95">CORTEX</text>
+          <text x="100" y="168" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="white" opacity="0.6" letter-spacing="3" font-style="italic">BRAIN PERFORMANCE</text>
+          <line x1="50" y1="178" x2="150" y2="178" stroke="white" stroke-width="0.5" opacity="0.25"/>
+          <text x="100" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="white" opacity="0.75" font-style="italic">Focus Mode</text>
+          <text x="100" y="216" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="white" opacity="0.45" letter-spacing="1">Blue Raspberry · Citrus</text>
+          <rect x="35" y="235" width="130" height="38" rx="6" fill="white" opacity="0.08"/>
+          <text x="59" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">200</text>
+          <text x="59" y="263" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="white" opacity="0.55" letter-spacing="0.5">L-THEANINE</text>
+          <text x="100" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">500</text>
+          <text x="100" y="263" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="white" opacity="0.55" letter-spacing="0.5">LION'S MANE</text>
+          <text x="142" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">100</text>
+          <text x="142" y="263" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="white" opacity="0.55" letter-spacing="0.5">CAFFEINE</text>
+          <text x="100" y="295" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="white" opacity="0.35" letter-spacing="1">12 FL OZ · 355mL · 0g SUGAR</text>
+          <rect x="20" y="305" width="160" height="3" fill="#2d6a4f" opacity="0.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>L-Theanine 200mg</span><span class="accent">✦</span><span>Lion's Mane 500mg</span><span class="accent">✦</span><span>Alpha-GPC 150mg</span><span class="accent">✦</span><span>Rhodiola Rosea 150mg</span><span class="accent">✦</span><span>Bacopa Monnieri 150mg</span><span class="accent">✦</span><span>Clean Caffeine 100mg</span><span class="accent">✦</span><span>B-Vitamin Complex</span><span class="accent">✦</span><span>Electrolyte Blend</span><span class="accent">✦</span><span>0g Added Sugar</span><span class="accent">✦</span><span>No Proprietary Blends</span><span class="accent">✦</span>
+    <span>L-Theanine 200mg</span><span class="accent">✦</span><span>Lion's Mane 500mg</span><span class="accent">✦</span><span>Alpha-GPC 150mg</span><span class="accent">✦</span><span>Rhodiola Rosea 150mg</span><span class="accent">✦</span><span>Bacopa Monnieri 150mg</span><span class="accent">✦</span><span>Clean Caffeine 100mg</span><span class="accent">✦</span><span>B-Vitamin Complex</span><span class="accent">✦</span><span>Electrolyte Blend</span><span class="accent">✦</span><span>0g Added Sugar</span><span class="accent">✦</span><span>No Proprietary Blends</span><span class="accent">✦</span>
+  </div>
+</div>
+
+<section class="ingredients" id="ingredients">
+  <div class="section-header">
+    <div>
+      <span class="section-eyebrow">The formula</span>
+      <h2 class="section-title">Every ingredient<br>earns its place.</h2>
+    </div>
+    <p class="section-note">Full doses, full transparency. No hiding behind "proprietary blends."</p>
+  </div>
+  <div class="ing-grid">
+    <div class="ing-card">
+      <div class="ing-number">01</div><div class="ing-name">L-Theanine</div><div class="ing-dose">200mg</div>
+      <div class="ing-desc">The anchor of the stack. Smooths caffeine's edge, boosts alpha brain waves, and promotes calm without drowsiness.</div>
+      <span class="ing-badge badge-purple">Core</span>
+    </div>
+    <div class="ing-card">
+      <div class="ing-number">02</div><div class="ing-name">Natural Caffeine</div><div class="ing-dose">100mg</div>
+      <div class="ing-desc">Half a coffee's worth — intentionally. Pairs with theanine for smooth, sustained alertness. No spike, no crash.</div>
+      <span class="ing-badge badge-purple">Core</span>
+    </div>
+    <div class="ing-card">
+      <div class="ing-number">03</div><div class="ing-name">Lion's Mane</div><div class="ing-dose">500mg extract</div>
+      <div class="ing-desc">Mushroom extract studied for NGF support — the protein behind neuron growth and maintenance. Long-term brain health.</div>
+      <span class="ing-badge badge-purple">Core</span>
+    </div>
+    <div class="ing-card">
+      <div class="ing-number">04</div><div class="ing-name">Alpha-GPC</div><div class="ing-dose">150mg</div>
+      <div class="ing-desc">Highly bioavailable choline source. Supports acetylcholine production — the neurotransmitter for learning and memory.</div>
+      <span class="ing-badge badge-green">Differentiator</span>
+    </div>
+    <div class="ing-card">
+      <div class="ing-number">05</div><div class="ing-name">Rhodiola Rosea</div><div class="ing-dose">150mg</div>
+      <div class="ing-desc">Adaptogen clinically shown to reduce mental fatigue. Perfect for exam-season stress without sedation.</div>
+      <span class="ing-badge badge-green">Differentiator</span>
+    </div>
+    <div class="ing-card">
+      <div class="ing-number">06</div><div class="ing-name">Bacopa Monnieri</div><div class="ing-dose">150mg</div>
+      <div class="ing-desc">Ayurvedic herb with strong evidence for memory consolidation. Cumulative effect — gets better the longer you use it.</div>
+      <span class="ing-badge badge-green">Differentiator</span>
+    </div>
+    <div class="ing-card">
+      <div class="ing-number">07</div><div class="ing-name">B-Vitamin Complex</div><div class="ing-dose">B6 · B9 · B12</div>
+      <div class="ing-desc">Essential cofactors for neurological function and energy metabolism. Cover the gaps most students miss.</div>
+      <span class="ing-badge badge-amber">Foundation</span>
+    </div>
+    <div class="ing-card">
+      <div class="ing-number">08</div><div class="ing-name">Electrolyte Blend</div><div class="ing-dose">Mg · K · Na</div>
+      <div class="ing-desc">Brain function depends on hydration. Magnesium especially supports the nervous system and stress response.</div>
+      <span class="ing-badge badge-amber">Foundation</span>
+    </div>
+    <div class="ing-card" style="background: var(--accent-light);">
+      <div class="ing-number" style="color:var(--accent);opacity:0.6;">✦</div>
+      <div class="ing-name" style="color:var(--accent);">Zero compromise</div>
+      <div class="ing-dose" style="color:var(--accent);opacity:0.7;">our promise</div>
+      <div class="ing-desc" style="color:var(--accent);opacity:0.75;">No artificial colors. No proprietary blends. No spiked labels. Every dose on the panel is the dose in the can.</div>
+      <span class="ing-badge" style="background:var(--accent);color:white;margin-top:1rem;">Cortex standard</span>
+    </div>
+  </div>
+</section>
+
+<section class="skus" id="flavors">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">The lineup</span>
+        <h2 class="section-title" style="color:var(--paper);">Four states<br>of mind.</h2>
+      </div>
+      <p class="section-note" style="color:rgba(255,255,255,0.4);">Each SKU is tuned for a specific moment in your study day.</p>
+    </div>
+    <div class="sku-grid">
+      <div class="sku-card">
+        <div class="sku-swatch" style="background:linear-gradient(135deg,#7c5cfc,#5835c4);"></div>
+        <div class="sku-name">Focus Mode</div><div class="sku-flavor">Blue raspberry · citrus</div>
+        <div class="sku-use">Your go-to for deep work. Full nootropic stack, peak caffeine dose. Sit down, open the book, crack this open.</div>
+      </div>
+      <div class="sku-card">
+        <div class="sku-swatch" style="background:linear-gradient(135deg,#2d6a4f,#1b4332);"></div>
+        <div class="sku-name">Calm Alert</div><div class="sku-flavor">Green tea · yuzu</div>
+        <div class="sku-use">Test-day formula. Same focus stack, 50mg caffeine. Dialed for performance without the pre-exam jitters.</div>
+      </div>
+      <div class="sku-card">
+        <div class="sku-swatch" style="background:linear-gradient(135deg,#f4a261,#e76f51);"></div>
+        <div class="sku-name">Memory Build</div><div class="sku-flavor">Mango · ginger</div>
+        <div class="sku-use">Your daily driver. Heavy on Bacopa and Lion's Mane. Drink it every day, feel it in a month.</div>
+      </div>
+      <div class="sku-card">
+        <div class="sku-swatch" style="background:linear-gradient(135deg,#f4c2c2,#e2859f);"></div>
+        <div class="sku-name">Recovery</div><div class="sku-flavor">Watermelon · mint</div>
+        <div class="sku-use">Post-exam wind-down. Caffeine-free. Loaded with magnesium and adaptogens. Recover tonight, crush it tomorrow.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="why">
+  <div class="section-header">
+    <div>
+      <span class="section-eyebrow">Why it works</span>
+      <h2 class="section-title">Built for how<br>students actually study.</h2>
+    </div>
+    <p class="section-note">Most energy drinks optimize for the first 30 minutes. We optimize for the full session.</p>
+  </div>
+  <div class="how-grid">
+    <div>
+      <div class="how-step"><span class="how-num">01</span><div><div class="how-step-title">Calm onset, not a spike</div><div class="how-step-desc">The 2:1 theanine-to-caffeine ratio means no heart-racing rush. Within 20 minutes you're focused — not wired.</div></div></div>
+      <div class="how-step"><span class="how-num">02</span><div><div class="how-step-title">Sustained for 4–5 hours</div><div class="how-step-desc">Rhodiola and Alpha-GPC extend the cognitive window without adrenal burnout. You finish the study session, you don't just start it.</div></div></div>
+      <div class="how-step"><span class="how-num">03</span><div><div class="how-step-title">Memory locked in after</div><div class="how-step-desc">Bacopa and Lion's Mane work in the background on consolidation — what you study today is more likely to stick.</div></div></div>
+      <div class="how-step"><span class="how-num">04</span><div><div class="how-step-title">Clean come-down</div><div class="how-step-desc">At 100mg caffeine, the half-life math works out. No 2am insomnia from an afternoon study session.</div></div></div>
+    </div>
+    <div class="how-visual">
+      <span class="how-vis-number">4h</span>
+      <div class="how-vis-label">Clean cognitive window. Every time.</div>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="compare-inner">
+    <span class="section-eyebrow">How we compare</span>
+    <h2 class="section-title">Not your average energy drink.</h2>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th class="col-feature">Feature</th><th class="col-cortex">Cortex</th>
+          <th>Monster / Celsius</th><th>AG1</th><th>Coffee</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-feature">Nootropic ingredients</td><td class="col-cortex"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="partial">Partial</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td class="col-feature">Transparent dosing</td><td class="col-cortex"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td class="col-feature">No crash</td><td class="col-cortex"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="partial">Partial</span></td></tr>
+        <tr><td class="col-feature">Student-specific</td><td class="col-cortex"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td class="col-feature">Memory support</td><td class="col-cortex"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td class="col-feature">Under $4 / serving</td><td class="col-cortex"><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MANUFACTURER SECTION -->
+<section class="manufacturer" id="manufacturers">
+  <div class="mfr-inner">
+    <span class="section-eyebrow">For manufacturers &amp; co-packers</span>
+    <h2 class="section-title">Interested in working<br>with Cortex?</h2>
+    <p class="mfr-sub">We're actively seeking a GMP-certified manufacturing partner for our flagship powder drink mix. If you specialize in custom nootropic formulations, we'd love to connect.</p>
+
+    <div class="mfr-grid">
+      <div>
+        <div class="spec-row"><span class="spec-label">Product format</span><span class="spec-value">Flavored drink mix powder — stick packs &amp; tubs</span></div>
+        <div class="spec-row"><span class="spec-label">Launch SKU</span><span class="spec-value">Focus Mode — Blue Raspberry / Citrus</span></div>
+        <div class="spec-row"><span class="spec-label">Target pilot run</span><span class="spec-value hi">500–1,000 units</span></div>
+        <div class="spec-row"><span class="spec-label">Active ingredients</span><span class="spec-value">L-Theanine, Caffeine, Lion's Mane, Alpha-GPC, Rhodiola, Bacopa, B-complex, Electrolytes</span></div>
+        <div class="spec-row"><span class="spec-label">Key requirements</span><span class="spec-value">GMP certified · COA per batch · Bitter masking · Full ingredient sourcing preferred</span></div>
+        <div class="spec-row"><span class="spec-label">Timeline</span><span class="spec-value hi">Ready to move immediately</span></div>
+        <div class="spec-row"><span class="spec-label">Founder</span><span class="spec-value">Santiago Ortiz — Texas A&amp;M University</span></div>
+        <div class="spec-row"><span class="spec-label">NDA</span><span class="spec-value">Happy to sign mutual NDA before formula disclosure</span></div>
+      </div>
+
+      <div class="mfr-contact">
+        <div class="mfr-contact-title">Get in touch</div>
+        <p class="mfr-contact-sub">Send us your capabilities and MOQs and we'll follow up within 24 hours.</p>
+        <form class="mfr-form" id="mfrForm" action="https://formspree.io/f/xjkwbqvr" method="POST">
+          <input type="hidden" name="_subject" value="Cortex — Manufacturer Inquiry">
+          <div class="mfr-row">
+            <input type="text" name="name" class="mfr-input" placeholder="Your name" required>
+            <input type="text" name="company" class="mfr-input" placeholder="Company name" required>
+          </div>
+          <input type="email" name="email" class="mfr-input" placeholder="Business email" required>
+          <input type="tel" name="phone" class="mfr-input" placeholder="Phone (optional)">
+          <textarea name="message" class="mfr-textarea" placeholder="Tell us about your capabilities, MOQs, and experience with nootropic powders..." required></textarea>
+          <button type="submit" class="mfr-submit" id="mfrBtn">Send inquiry</button>
+          <p class="mfr-note">We respond to all serious inquiries within 24 hours.</p>
+        </form>
+        <div class="mfr-success" id="mfrSuccess">Thanks — we'll be in touch within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="waitlist">
+  <div class="cta-bg"></div>
+  <span class="section-eyebrow" style="display:block;margin-bottom:1rem;">Early access</span>
+  <h2 class="cta-headline">Be first.<br>Think sharper.</h2>
+  <p class="cta-sub">Join the waitlist and get 20% off your first order when we launch.</p>
+  <div class="wl-success" id="wlSuccess">You're on the list — we'll reach out before anyone else when we launch.</div>
+  <form id="wlForm" action="https://formspree.io/f/xjkwbqvr" method="POST" style="position:relative;z-index:1;">
+    <input type="hidden" name="_subject" value="Cortex — Waitlist Signup">
+    <div class="cta-form">
+      <input type="email" name="email" class="cta-input" placeholder="your@email.edu" required>
+      <button type="submit" class="cta-submit" id="wlBtn">Join waitlist</button>
+    </div>
+  </form>
+  <p class="cta-fine">No spam. Just launch updates and early access drops.</p>
+</section>
+
+<footer>
+  <span class="footer-logo">Cortex</span>
+  <ul class="footer-links">
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#flavors">Flavors</a></li>
+    <li><a href="#why">Why Cortex</a></li>
+    <li><a href="#manufacturers">Manufacturers</a></li>
+    <li><a href="#waitlist">Waitlist</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 Cortex Nutrition LLC. All rights reserved.</span>
+</footer>
+
+<script>
+  async function handleForm(formId, btnId, hideEl, showEl, isForm) {
+    const form = document.getElementById(formId);
+    const btn = document.getElementById(btnId);
+    const hide = document.getElementById(hideEl);
+    const show = document.getElementById(showEl);
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const orig = btn.textContent;
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          hide.style.display = 'none';
+          show.style.display = 'block';
+        } else {
+          btn.textContent = 'Try again';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      }
+    });
+  }
+
+  handleForm('wlForm', 'wlBtn', 'wlForm', 'wlSuccess');
+  handleForm('mfrForm', 'mfrBtn', 'mfrForm', 'mfrSuccess');
+</script>
+
+</body>
+</html>
